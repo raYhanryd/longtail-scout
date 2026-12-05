@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LongTail Scout — Solana wallet due diligence</title>
+    <meta
+      name="description"
+      content="Paste a Solana wallet. Get a source-linked risk memo for the long-tail tokens in it."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <h1>LongTail Scout</h1>
+      </div>
+      <p class="tagline">
+        Solana wallet in, source-linked risk memo out. Every number below links to the CoinGecko
+        coin it came from; every balance is read from the wallet over Solana RPC.
+      </p>
+      <form id="scan-form" class="scan" autocomplete="off">
+        <label class="visually-hidden" for="wallet">Solana wallet address</label>
+        <input
+          id="wallet"
+          name="wallet"
+          placeholder="Paste a Solana wallet address"
+          spellcheck="false"
+          inputmode="text"
+          required
+        />
+        <button type="submit">Scout</button>
+      </form>
+      <p class="hint" id="hint">
+        Try a wallet with a long tail in it — anything with SPL tokens works.
+      </p>
+    </header>
+
+    <main id="output" aria-live="polite">
+      <section class="empty" id="empty">
+        <p>No wallet yet. The memo covers priced value, concentration, liquidity and 7-day drawdowns.</p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>
+        Data by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko API</a>. Onchain
+        balances by Solana JSON-RPC. Not investment advice.
+      </p>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

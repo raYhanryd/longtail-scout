@@ -1,0 +1,16 @@
+{
+  "name": "longtail-scout",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A Solana wallet due-diligence agent that writes a source-linked risk memo for long-tail token holdings.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "scan": "node src/cli.ts",
+    "start": "node src/server.ts",
+    "test": "node --test test/*.test.ts"
+  },
+  "license": "MIT"
+}
