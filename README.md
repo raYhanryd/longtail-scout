@@ -31,12 +31,13 @@ node src/cli.ts <solana-wallet>       # markdown memo to stdout
 node src/server.ts                    # dashboard on http://127.0.0.1:5173
 ```
 
-Optional configuration — copy `.env.example` to `.env` and fill in what you have:
+Optional configuration — copy `.env.example` to `.env` and fill in what you have (the entrypoints read
+`.env` from the current directory, so run them from the repo root):
 
 | variable | purpose |
 | --- | --- |
 | `COINGECKO_API_KEY` | raises the rate limit and unlocks richer endpoints; without it the public API still works |
-| `COINGECKO_PLAN` | `demo` (default) or `pro`, to match the key |
+| `COINGECKO_PLAN` | `demo` (default) or `pro`, to match the key; `pro` also switches the host to `pro-api.coingecko.com` |
 | `SOLANA_RPC_URL` | your own RPC; the public one works but throttles |
 | `PORT` | dashboard port, bound to `127.0.0.1` |
 
@@ -103,6 +104,10 @@ Data is attributed in the dashboard footer and in every memo ("Data by CoinGecko
 Addresses are validated before any RPC call, and rate limits (HTTP 429 or RPC error 429) are retried
 once with backoff, then surfaced as a readable message rather than a stack trace.
 
+## Demo
+
+A 104-second walkthrough of a live scan: [docs/demo/longtail-scout-demo.mp4](docs/demo/longtail-scout-demo.mp4).
+
 ## Screenshots
 
 The same wallet, scrolled to the holdings: priced tokens, tokenized stocks, and the mints CoinGecko
@@ -112,7 +117,8 @@ cannot price, kept visibly separate instead of being shown as $0.
 
 ## Limits, stated plainly
 
-- The public CoinGecko API rate-limits quickly; the scout retries once, then tells you to add a key.
+- The public CoinGecko API rate-limits quickly; the scout retries once, then tells you to add a key. With a
+  `pro` key it uses `pro-api.coingecko.com` instead, which is the only host that key works against.
 - Mints CoinGecko does not index cannot be priced here by design — that is reported, not guessed.
 - The memo is a screening tool, not investment advice, and it reads balances at one instant.
 - Token-2022 account extensions (transfer fees, interest-bearing balances) are read as raw balances.

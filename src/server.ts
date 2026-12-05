@@ -4,6 +4,7 @@
  * to a third party with it.
  */
 
+import "./env.ts";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";

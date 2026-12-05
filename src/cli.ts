@@ -8,6 +8,7 @@
  * alert log stays readable.
  */
 
+import "./env.ts";
 import { appendFile, mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { scanWallet, memoToMarkdown, type Finding } from "./agent.ts";

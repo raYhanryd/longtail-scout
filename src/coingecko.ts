@@ -15,9 +15,12 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-const BASE = process.env.COINGECKO_BASE ?? "https://api.coingecko.com/api/v3";
-const KEY = process.env.COINGECKO_API_KEY ?? "";
 const PLAN = (process.env.COINGECKO_PLAN ?? "demo").toLowerCase();
+// A pro key only works against the pro host, so the plan picks the host too.
+const BASE =
+  process.env.COINGECKO_BASE ??
+  (PLAN === "pro" ? "https://pro-api.coingecko.com/api/v3" : "https://api.coingecko.com/api/v3");
+const KEY = process.env.COINGECKO_API_KEY ?? "";
 const CACHE_DIR = process.env.SCOUT_CACHE_DIR ?? ".cache";
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const TIMEOUT_MS = 25_000;
